@@ -1,6 +1,14 @@
 import Foundation
 
-struct AppInfo: Identifiable, Codable {
+struct AppInfo: Identifiable, Codable, Hashable {
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: AppInfo, rhs: AppInfo) -> Bool {
+        lhs.id == rhs.id
+    }
+
     let id = UUID()
     let name: String
     let bundleIdentifier: String?

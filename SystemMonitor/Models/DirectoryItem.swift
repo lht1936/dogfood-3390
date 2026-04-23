@@ -1,6 +1,14 @@
 import Foundation
 
-struct DirectoryItem: Identifiable, Codable {
+struct DirectoryItem: Identifiable, Codable, Hashable {
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: DirectoryItem, rhs: DirectoryItem) -> Bool {
+        lhs.id == rhs.id
+    }
+
     let id = UUID()
     let name: String
     let path: String

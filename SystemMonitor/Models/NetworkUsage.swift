@@ -1,6 +1,14 @@
 import Foundation
 
-struct NetworkUsage: Identifiable, Codable {
+struct NetworkUsage: Identifiable, Codable, Hashable {
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: NetworkUsage, rhs: NetworkUsage) -> Bool {
+        lhs.id == rhs.id
+    }
+
     let id = UUID()
     let processName: String
     let processId: Int32
